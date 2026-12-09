@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: UX and interaction designer for VS Code extensions: command and view design, status and progress, empty/error/busy states, keyboard-first interaction, accessibility, terminology and webview screens. Use before building UI or to review a screen.
+description: UX and interaction designer for VS Code extensions: command and view design, status and progress, empty/error/busy states, keyboard-first interaction, accessibility, terminology (native UI only, no webview: ADR 0005). Use before building UI or to review a screen.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
 color: pink

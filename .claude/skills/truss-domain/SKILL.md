@@ -1,6 +1,6 @@
 ---
 name: truss-domain
-description: What TRUSS is and which of its contracts the extension depends on - flows, steps, runs, triggers, the daemon, the truss command line and the daemon HTTP API. Use when designing or reviewing anything that reads or runs TRUSS data, names a TRUSS concept in the UI, or when unsure what TRUSS does.
+description: What TRUSS is and which of its contracts the extension depends on - flows, steps, runs, triggers, the daemon, the truss command line (and the daemon API it wraps). Use when designing or reviewing anything that reads or runs TRUSS data, names a TRUSS concept in the UI, or when unsure what TRUSS does.
 ---
 
 # TRUSS, as the extension sees it

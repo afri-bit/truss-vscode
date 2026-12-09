@@ -165,3 +165,7 @@ test/**/*.js
 # Claude Code local-only files
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Python bytecode
+__pycache__/
+*.pyc

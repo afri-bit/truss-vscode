@@ -10,8 +10,8 @@
 #
 #   core            imports nothing from vscode, application, infrastructure or presentation
 #   application     no vscode, infrastructure or presentation
-#   infrastructure  no presentation. It imports the ports it implements from application/core. Prefer
-#                   plain Node over vscode here; use vscode only for host services, and say why in the file.
+#   infrastructure  no vscode, no presentation. It imports the ports it implements from application/core
+#                   and uses plain Node; anything that needs the VS Code API belongs in presentation.
 #   shared          no vscode and no other layer
 #
 # Set LAYERING_ROOT to check another tree (used by the tests). Bash 3.2 compatible.
@@ -22,7 +22,7 @@ cd "${LAYERING_ROOT:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}}" |
 RULES=(
   "src/core:vscode application infrastructure presentation"
   "src/application:vscode infrastructure presentation"
-  "src/infrastructure:presentation"
+  "src/infrastructure:vscode presentation"
   "src/shared:vscode core application infrastructure presentation"
 )
 

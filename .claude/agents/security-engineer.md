@@ -1,6 +1,6 @@
 ---
 name: security-engineer
-description: Security engineer for the extension: webview trust boundary, spawning the truss CLI, daemon access token, untrusted flow files and command output, dependencies and supply chain, threat modelling. Use for changes to process spawning, HTTP clients, webviews, secrets handling, package.json dependencies and workflows. Read-only.
+description: Security engineer for the extension: spawning the truss CLI, keeping the daemon token out of the extension, untrusted flow files and command output, dependencies and supply chain, threat modelling. Use for changes to process spawning, any HTTP client, secrets handling, package.json dependencies and workflows. Read-only.
 tools: Read, Grep, Glob, Bash
 model: opus
 color: red

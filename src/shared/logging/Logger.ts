@@ -11,7 +11,8 @@ const LEVEL_ORDER: Record<LogLevel, number> = { debug: 0, info: 1, warn: 2, erro
 
 /**
  * Minimal structured logger. The clock is injected so output is deterministic in tests.
- * Format: `<ISO-8601 UTC> <LEVEL> <message>`.
+ * Format: `<ISO-8601 UTC> <LEVEL> <message>`. Line breaks inside a message are written as the
+ * two characters `\n`, so one entry is always one line (messages can carry untrusted CLI output).
  */
 export class Logger {
     constructor(
@@ -44,6 +45,7 @@ export class Logger {
         if (LEVEL_ORDER[level] < LEVEL_ORDER[this.minLevel]) {
             return;
         }
-        this.sink.appendLine(`${this.now().toISOString()} ${level.toUpperCase()} ${message}`);
+        const oneLine = message.replace(/\r\n|[\r\n]/g, '\\n');
+        this.sink.appendLine(`${this.now().toISOString()} ${level.toUpperCase()} ${oneLine}`);
     }
 }

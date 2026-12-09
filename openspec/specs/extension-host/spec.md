@@ -6,15 +6,19 @@ The extension's foundation: when it activates, the one command it contributes, a
 ## Requirements
 
 ### Requirement: Activation in TRUSS workspaces
-The extension SHALL activate when the opened workspace contains a `truss.yaml` at its root, and SHALL NOT activate on every VS Code start-up.
+The extension SHALL activate when the opened workspace contains a `truss.yaml` at its root, and SHALL NOT activate on every VS Code start-up. VS Code also activates it when the user opens the TRUSS sidebar view, in any folder.
 
 #### Scenario: Workspace with a TRUSS project
 - **WHEN** the user opens a folder that contains `truss.yaml`
 - **THEN** the extension activates and writes "TRUSS extension activated" to the TRUSS output channel
 
 #### Scenario: Unrelated workspace
-- **WHEN** the user opens a folder without `truss.yaml` and runs no TRUSS command
+- **WHEN** the user opens a folder without `truss.yaml`, runs no TRUSS command and does not open the TRUSS view
 - **THEN** the extension stays inactive
+
+#### Scenario: TRUSS view opened without a project
+- **WHEN** the user opens the TRUSS view in a folder without `truss.yaml`
+- **THEN** the extension activates and the view shows its explanatory text
 
 ### Requirement: Show Output command
 The extension SHALL contribute the command `TRUSS: Show Output` (id `truss.showOutput`) that reveals the TRUSS output channel without taking focus away from the editor.
@@ -32,11 +36,15 @@ The extension SHALL contribute the command `TRUSS: Show Output` (id `truss.showO
 - **THEN** every command declared in `package.json` is registered by the code, and every registered command is declared
 
 ### Requirement: Diagnostic log lines
-Diagnostic output SHALL be written to the TRUSS output channel, one line per entry, formatted as `<ISO-8601 UTC timestamp> <LEVEL> <message>`. Debug entries SHALL be omitted at the default log level. An error entry SHALL include the message of its cause on the same line.
+Diagnostic output SHALL be written to the TRUSS output channel, one line per entry (line breaks inside a message are written as `\n`), formatted as `<ISO-8601 UTC timestamp> <LEVEL> <message>`. Debug entries SHALL be omitted at the default log level. An error entry SHALL include the message of its cause on the same line.
 
 #### Scenario: Line format
 - **WHEN** the extension logs the info message "hello" at 2026-12-09T10:00:00.000Z
 - **THEN** the line is `2026-12-09T10:00:00.000Z INFO hello`
+
+#### Scenario: Line breaks stay on one line
+- **WHEN** the extension logs the error "truss failed" with a cause whose message is "a" and "b" on two lines
+- **THEN** one line is written and it ends with `ERROR truss failed: a\nb`
 
 #### Scenario: Debug is quiet by default
 - **WHEN** the extension logs a debug message at the default log level

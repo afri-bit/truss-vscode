@@ -6,7 +6,7 @@ context: |
   TRUSS for VS Code is the editor companion of TRUSS, a portable pipeline execution platform
   (CLI, local daemon, desktop app; repository afri-bit/truss). The extension is a CLIENT of
   TRUSS: it depends only on TRUSS's public contracts (flow files, the truss command line and its
-  --json output, the daemon HTTP API), never on Go internals.
+  --json output; the daemon only through that CLI, ADR 0003), never on Go internals.
 
   Binding constraints for every change:
   - The constitution (openspec/constitution.md) overrides these artifacts.

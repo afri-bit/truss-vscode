@@ -86,7 +86,7 @@
     "test:integration": "npm run compile && npm run compile-tests && cross-env VSCODE_TEST_FILES=out/test/integration/**/*.test.js vscode-test",
     "spec:validate": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
     "check:layering": "bash .claude/hooks/check-layering.sh --all",
-    "check:tooling": "python3 scripts/memory.py validate && python3 -m unittest discover -s scripts/tests && bash .claude/hooks/guard-git_test.sh && bash .github/scripts/branch-name-check_test.sh && bash .github/scripts/commit-identity-check_test.sh && bash .github/scripts/release-check_test.sh && bash scripts/verify_test.sh"
+    "check:tooling": "python3 scripts/memory.py validate && python3 -m unittest discover -s scripts/tests && bash .claude/hooks/guard-git_test.sh && bash .github/scripts/branch-name-check_test.sh && bash .github/scripts/commit-identity-check_test.sh && bash .claude/hooks/check-layering_test.sh && bash .github/scripts/release-check_test.sh && bash scripts/verify_test.sh"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",

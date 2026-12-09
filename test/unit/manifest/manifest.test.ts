@@ -34,7 +34,6 @@ suite('package.json manifest', () => {
         assert.ok(!manifest.activationEvents.includes('onStartupFinished'));
     });
 
-    // spec: extension-host/Show Output command
     // spec: extension-host/Workspace Trust
     test('does not support untrusted workspaces', () => {
         assert.strictEqual(manifest.capabilities?.untrustedWorkspaces?.supported, false);
@@ -44,6 +43,13 @@ suite('package.json manifest', () => {
     test('declares exactly the commands the code registers', () => {
         const declared = manifest.contributes.commands.map((c) => c.command).sort();
         assert.deepStrictEqual(declared, Object.values(COMMANDS).sort());
+    });
+
+    // spec: extension-host/Show Output command
+    test('titles the command "Show Output" in the TRUSS category', () => {
+        const cmd = manifest.contributes.commands.find((c) => c.command === COMMANDS.showOutput);
+        assert.strictEqual(cmd?.title, 'Show Output');
+        assert.strictEqual(cmd?.category, 'TRUSS');
     });
 
     test('groups every command under the TRUSS category', () => {
@@ -72,6 +78,10 @@ suite('package.json manifest', () => {
             [VIEW_CONTAINER_ID],
         );
         assert.strictEqual(containers[0].title, 'TRUSS');
+        assert.deepStrictEqual(
+            (manifest.contributes.views ?? {})[VIEW_CONTAINER_ID].map((v) => v.name),
+            ['Overview'],
+        );
         assert.ok(fs.existsSync(path.join(root, containers[0].icon)), containers[0].icon);
     });
 
@@ -87,9 +97,14 @@ suite('package.json manifest', () => {
 
     // spec: extension-host/TRUSS sidebar
     test('every view has welcome text for its empty state', () => {
-        const welcomed = (manifest.contributes.viewsWelcome ?? []).map((w) => w.view);
+        const welcome = manifest.contributes.viewsWelcome ?? [];
         for (const id of Object.values(VIEWS)) {
-            assert.ok(welcomed.includes(id), id);
+            const entry = welcome.find((w) => w.view === id);
+            assert.strictEqual(
+                entry?.contents,
+                'The TRUSS view is being built. Flows and runs will appear here.',
+                id,
+            );
         }
     });
 });

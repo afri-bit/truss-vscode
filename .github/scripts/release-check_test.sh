@@ -56,10 +56,10 @@ check "unknown changelog heading fails" 1 v0.2.0 2026-12-10
 fixture 0.2.0 tbd
 check "undated section fails" 1 v0.2.0 2026-12-10
 fixture 0.2.0 2026-12-10
-sed -i 's/^- First entry\.$//' "$work/r/CHANGELOG.md"
+sed 's/^- First entry\.$//' "$work/r/CHANGELOG.md" >"$work/r/CHANGELOG.new" && mv "$work/r/CHANGELOG.new" "$work/r/CHANGELOG.md"
 check "section without entries fails" 1 v0.2.0 2026-12-10
 fixture 0.2.0 2026-12-10
-sed -i 's/"version": "0.2.0"/"version": "0.0.1"/' "$work/r/package.json"
+sed 's/"version": "0.2.0"/"version": "0.0.1"/' "$work/r/package.json" >"$work/r/package.new" && mv "$work/r/package.new" "$work/r/package.json"
 check "an older section than the latest fails" 1 v0.0.1 2026-01-01
 rm "$work/r/package.json"
 check "missing package.json fails" 1 v0.0.1 2026-01-01

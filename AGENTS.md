@@ -4,7 +4,7 @@
 
 A VS Code extension for [TRUSS](https://github.com/afri-bit/truss), the portable pipeline execution
 platform (CLI, local daemon, desktop app). The extension is a **client** of TRUSS: it works through
-TRUSS's public contracts (flow files, the `truss` command line with `--json`, the daemon HTTP API)
+TRUSS's public contracts (flow files, the `truss` command line with `--json`; the daemon only through the CLI, ADR 0003)
 and never depends on Go internals.
 
 The extension is TypeScript. Development is spec-driven with **OpenSpec**: specifications define

@@ -1,6 +1,6 @@
 ---
 name: truss-integrator
-description: Expert on TRUSS itself as the extension sees it: the flow file schema, the truss command line (and its --json output), the daemon HTTP API and exit codes. Use to design or implement the infrastructure clients and the core models that mirror TRUSS contracts, and to check compatibility with a TRUSS release.
+description: Expert on TRUSS itself as the extension sees it: the flow file schema, the truss command line (and its --json output), the daemon HTTP API it wraps, and exit codes. Use to design or implement the CLI runner adapters and the core models that mirror TRUSS contracts, and to check compatibility with a TRUSS release.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: sonnet
 color: cyan

@@ -1,6 +1,6 @@
 # Architecture
 
-The extension is a **client of TRUSS**. It reads and starts work through TRUSS's public contracts and renders the result in VS Code ([ADR 0003](adr/0003-extension-uses-truss-public-contracts.md), proposed).
+The extension is a **client of TRUSS**. It reads and starts work through TRUSS's public contracts and renders the result in VS Code ([ADR 0003](adr/0003-extension-uses-truss-public-contracts.md), accepted).
 
 ## Context
 
@@ -34,8 +34,8 @@ flowchart TB
 | Layer | Holds | May import |
 |---|---|---|
 | `core` | Domain models and pure logic (flow, run, status) | nothing outside `core` |
-| `application` | Use cases; **ports** such as a runner or a daemon client, defined as interfaces | `core` |
-| `infrastructure` | Adapters: spawn `truss` (argument array, bounded, cancellable), HTTP client for the daemon, file reading | the ports it implements (from `application`/`core`); Node; never `presentation` |
+| `application` | Use cases; **ports** such as a runner, defined as interfaces | `core` |
+| `infrastructure` | Adapters: spawn `truss` (argument array, bounded, cancellable), file reading. No daemon HTTP client (ADR 0003) | the ports it implements (from `application`/`core`); Node; never `vscode` or `presentation` |
 | `presentation` | Commands, sidebar and tree views, status bar: everything that uses the VS Code API | `application`, `core`, `vscode` |
 | `shared` | `Logger`, error helpers, constants | nothing from other layers, no `vscode` |
 | `extension.ts` | Creates the services and wires layers (the only place that sees all of them) | everything |
@@ -47,6 +47,7 @@ Dependencies point inward. `bash .claude/hooks/check-layering.sh --all` (`npm ru
 | Piece | File | Notes |
 |---|---|---|
 | Activation and wiring | `src/extension.ts` | Creates the output channel and `Logger`, registers commands |
+| Sidebar | `src/presentation/views/registerViews.ts`, `TrussTreeProvider.ts`, `resources/truss.svg` | `truss.explorer` in the TRUSS activity bar container; empty, shows the welcome text |
 | Command registration | `src/presentation/commands/registerCommands.ts` | `truss.showOutput` |
 | Logger | `src/shared/logging/Logger.ts` | Injected clock and sink; `<ISO> <LEVEL> <message>` |
 | Error formatting | `src/shared/errors/errorUtils.ts` | `formatUnknownError` |

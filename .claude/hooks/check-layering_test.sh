@@ -44,6 +44,10 @@ put src/infrastructure/bad.ts "import { s } from '../presentation/s';"
 check "infrastructure importing presentation fails" 1
 rm "$work/src/infrastructure/bad.ts"
 
+put src/infrastructure/vs.ts "import * as vscode from 'vscode';"
+check "infrastructure importing vscode fails" 1
+rm "$work/src/infrastructure/vs.ts"
+
 put src/infrastructure/ok.ts "import { RunnerPort } from '../application/ports';"
 check "infrastructure importing a port from application passes" 0
 rm "$work/src/infrastructure/ok.ts"
