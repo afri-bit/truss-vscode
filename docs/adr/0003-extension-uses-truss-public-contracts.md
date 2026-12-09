@@ -1,6 +1,6 @@
 # 0003. The extension uses only TRUSS's public contracts
 
-- **Status**: Proposed
+- **Status**: Accepted (maintainer, in session, 2026-12-09)
 - **Date**: 2026-12-09
 
 ## Context
@@ -32,6 +32,22 @@ calling the loopback API (no CORS or Origin handling). The extension therefore n
 to a second process), and removing the token (opens the API to any local page or process). Future path, if the CLI is not enough: ask TRUSS for a scoped,
 revocable token issued for editor clients, delivered through a documented contract and kept in VS Code `SecretStorage`. That needs a TRUSS change first.
 Open point for the maintainer: minimum supported TRUSS version.
+
+### What the CLI provides (checked against TRUSS source and `docs/cli.md`)
+
+The `--json` output of the CLI carries the daemon's own objects, so the CLI is enough for the sidebar:
+
+| Need | Command |
+|---|---|
+| Daemon up, running and queued counts, flow counts, recent runs | `truss status --json` (exits 0 with no daemon; prefer it to `truss daemon status`, which exits 1) |
+| Active runs | `truss runs --active --json` |
+| Next scheduled run per flow | `truss schedules --json` |
+| One flow with schedules and latest runs | `truss pipelines show <name> --json` |
+| Flows of the project, with load errors | `truss flows --json` |
+| One run | `truss runs show <id\|last> --json` |
+| Live log | `truss logs <id> --follow` (text) |
+
+Commands that read the project run with the workspace folder as the working directory. Gaps, accepted: no push events (the extension polls), no host metrics, no log reads from an offset.
 
 ## Consequences
 

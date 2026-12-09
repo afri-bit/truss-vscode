@@ -1,6 +1,6 @@
 # 0005. Native VS Code UI only; no webview for now
 
-- **Status**: Proposed
+- **Status**: Accepted (maintainer, in session, 2026-12-09)
 - **Date**: 2026-12-09
 
 ## Context

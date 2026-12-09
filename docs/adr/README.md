@@ -21,9 +21,9 @@ Always for: a new runtime dependency, a webview or other UI toolchain, a TRUSS c
 |---|---|---|
 | [0001](0001-github-first-agentic-workflow.md) | GitHub-first agentic workflow with OpenSpec | Accepted |
 | [0002](0002-branch-and-commit-rules.md) | Branch prefixes, no `claude/`, commit identity | Accepted |
-| [0003](0003-extension-uses-truss-public-contracts.md) | The extension uses only TRUSS's public contracts | Proposed |
+| [0003](0003-extension-uses-truss-public-contracts.md) | The extension uses only TRUSS's public contracts | Accepted |
 | [0004](0004-apache-license.md) | Apache License 2.0 | Accepted |
-| [0005](0005-native-ui-no-webview.md) | Native VS Code UI only; no webview for now | Proposed |
+| [0005](0005-native-ui-no-webview.md) | Native VS Code UI only; no webview for now | Accepted |
 
 ## How to add one
 
