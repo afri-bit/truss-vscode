@@ -1,0 +1,25 @@
+{
+  "work_id": "chore--scaffold-agentic-workflow",
+  "title": "Scaffold the extension, OpenSpec and the Claude Code agent setup",
+  "tier": 2,
+  "branch": "chore/scaffold-agentic-workflow",
+  "status": "in_progress",
+  "step": "verify",
+  "steps_done": [],
+  "requirements": [],
+  "specs": [
+    "openspec/specs/extension-host"
+  ],
+  "owner_agent": "orchestrator",
+  "blockers": [],
+  "open_questions": [
+    "Which features belong in v0.1.0 (docs/MILESTONE.md)?",
+    "Accept ADR 0003 (TRUSS public contracts)?"
+  ],
+  "next_actions": [
+    "Run /review with independent subagents"
+  ],
+  "pr": null,
+  "created": "2026-12-09T09:46:23Z",
+  "updated": "2026-12-09T09:46:38Z"
+}
