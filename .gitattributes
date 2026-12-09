@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sh text eol=lf
+.agent/log/*.jsonl merge=union
+package-lock.json -diff
