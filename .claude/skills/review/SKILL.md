@@ -23,7 +23,7 @@ subagents. Do not review the diff yourself. Tell each subagent not to start othe
 2. Always spawn `code-reviewer` (diff, change path if any, focus, the commit).
 3. In parallel spawn:
    - `spec-reviewer` if the branch has an `openspec/changes/<name>/` folder, edits `openspec/specs/`, or changes behavior.
-   - `security-engineer` if the diff touches `src/infrastructure/`, process spawning, HTTP, webviews, `package.json` dependencies, `.github/`, `.claude/`, `scripts/` or secrets and environment handling.
+   - `security-engineer` if the diff touches `src/infrastructure/`, process spawning, HTTP, `package.json` dependencies, `.github/`, `.claude/`, `scripts/` or secrets and environment handling.
    - `portability-reviewer` if the diff touches process execution, paths, shells, the CLI runner, scripts or CI workflows.
 4. Merge the reports into one list ordered by severity (blockers, should fix, nits); remove duplicates,
    keep `file:line`, state each reviewer's verdict **verbatim**. Start with `Reviewed: <commit>` and the reviewers that ran.

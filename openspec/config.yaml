@@ -14,8 +14,8 @@ context: |
   - Honest results: "unknown", "empty", "daemon not running" and "error" are different states
     and must look different. Never show a status the extension did not read.
   - Safe actions: starting, stopping or cancelling a run is always an explicit user action.
-  - Untrusted input: flow files, run logs, step output and webview messages are hostile until validated.
-  - Secrets: TRUSS secret values and the daemon token are never logged, stored or displayed.
+  - Untrusted input: flow files, run logs and step output are hostile until validated.
+  - Secrets: TRUSS secret values are never logged, stored or displayed; the extension never reads the daemon token.
   - Use the word "flow"; "pipeline" only where TRUSS keeps it as a released contract.
   - Planned (not yet implemented) work lives in openspec/changes/; only implemented behavior
     belongs in openspec/specs/.
@@ -33,7 +33,7 @@ rules:
     - 'State error behavior explicitly (what the user sees; nothing silent).'
     - 'Use TRUSS vocabulary from docs/GLOSSARY.md consistently.'
   design:
-    - 'Only write design.md for cross-layer, TRUSS-contract, webview or security-relevant changes; otherwise skip it.'
+    - 'Only write design.md for cross-layer, TRUSS-contract or security-relevant changes; otherwise skip it.'
     - 'Record rejected alternatives and the safety, security and portability impact. Durable decisions also become an ADR in docs/adr/.'
   tasks:
     - 'Group by layer (core, application, infrastructure, presentation, manifest).'

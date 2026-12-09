@@ -29,7 +29,7 @@ JSON fields such as `/pipelines`, the `truss pipelines` command, `TRUSS_PIPELINE
 
 1. **Flow files** (YAML, `version: "1"`): validated by `truss validate`; reference in `docs/pipeline-reference.md`.
 2. **Command line**: `truss run <flow>`, `truss validate`, `truss flows ...`, `truss runs ...`, `truss daemon ...`, `truss init`. Scripts should prefer the `--json` option of commands. Exit codes are documented (`truss help exit-codes`).
-3. **Daemon HTTP API**: base path `/api/v1`, JSON bodies, `snake_case` fields, RFC 3339 times, `Authorization: Bearer <token>` on every call, errors as `{"error": "..."}`. Endpoints include `/status`, `/metrics`, `/pipelines`, `/runs`, `/runs/{id}/log?offset=`, run cancel. A foreign `Host` is refused (403).
+3. **Daemon HTTP API**: base path `/api/v1`, JSON bodies, `snake_case` fields, RFC 3339 times, `Authorization: Bearer <token>` on every call (the extension does not call it directly, ADR 0003), errors as `{"error": "..."}`. Endpoints include `/status`, `/metrics`, `/pipelines`, `/runs`, `/runs/{id}/log?offset=`, run cancel. A foreign `Host` is refused (403).
 
 Not contracts: Go packages, files in the TRUSS home directory, log file layout beyond what the docs promise.
 
@@ -39,5 +39,4 @@ Not a CI service: no team server, no containers. The extension must not promise 
 
 ## Facts to verify before use
 
-Whether a daemon is running (the CLI works without it), the token location and how a client obtains
-it, and the exact `--json` shapes: read them from the TRUSS docs and record the TRUSS version a fixture came from.
+Whether a daemon is running (the CLI works without it) and the exact `--json` shapes: read them from the TRUSS docs and record the TRUSS version a fixture came from.

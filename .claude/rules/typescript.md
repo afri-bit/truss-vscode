@@ -7,7 +7,7 @@ paths:
 # TypeScript conventions
 
 - 4 spaces, single quotes, about 100 columns (Prettier: `npm run format`). ESLint is the gate (`npm run lint`).
-- `strict` is on. No `any` (lint error); use `unknown` and narrow at boundaries (webview messages, JSON from the CLI or daemon, files).
+- `strict` is on. No `any` (lint error); use `unknown` and narrow at boundaries (JSON from the CLI, files).
 - Explicit types on exports. Discriminated unions for protocols, with exhaustive `switch`.
 - JSDoc on exported functions, classes and non-obvious helpers: summary line, `@param`/`@returns` where it helps, `@remarks` for side effects.
 - Errors: `catch (err: unknown)` and `formatUnknownError` from `src/shared/errors`. Prefer typed error classes for conditions callers handle. An empty `catch` only with a one-line reason.

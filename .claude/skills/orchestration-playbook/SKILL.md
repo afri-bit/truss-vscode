@@ -18,7 +18,6 @@ independent view (review, design) or for genuinely independent parallel work. Su
 | Layers, boundaries, ADRs, diagrams | `system-architect` | opus |
 | Extension host, manifest, commands, views | `vscode-extension` | sonnet |
 | TRUSS CLI, daemon and flow-file clients | `truss-integrator` | sonnet |
-| Webview panels (once specified) | `frontend-webview` | sonnet |
 | Command, view and state design | `ux-designer` | sonnet |
 | Tests, fixtures, coverage | `tester` | sonnet |
 | Workflows, release scripts, packaging | `devops-engineer` | sonnet |

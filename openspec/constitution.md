@@ -8,7 +8,7 @@ files. Amend it only through a pull request that the maintainer approves.
 ### I. A client of TRUSS's public contracts
 
 The extension MUST depend only on TRUSS's public contracts: the flow file schema, the `truss`
-command line with its `--json` output and exit codes, and the daemon HTTP API. It MUST NOT depend
+command line with its `--json` output and exit codes, and, through the CLI, the daemon. It MUST NOT depend
 on Go packages, on TRUSS's private files, or on behavior its documentation does not promise. A
 contract the extension needs and TRUSS lacks is requested in the TRUSS repository first.
 
@@ -44,10 +44,10 @@ with its location, never dropped or guessed.
 ### VI. Safe actions and untrusted input
 
 Starting, stopping, cancelling or registering anything in TRUSS MUST be an explicit, visible user
-action, never a side effect of opening a file or a timer. Flow files, run logs, step output and
-webview messages are untrusted and MUST be validated, bounded and escaped. Processes MUST be
-spawned with argument arrays, never shell strings. The daemon token and TRUSS secret values MUST
-NOT be logged, stored or displayed.
+action, never a side effect of opening a file or a timer. Flow files, run logs and step output
+are untrusted and MUST be validated, bounded and escaped. Processes MUST be
+spawned with argument arrays, never shell strings. TRUSS secret values MUST NOT be logged, stored
+or displayed, and the extension MUST NOT read or hold the daemon token.
 
 ### VII. Portable and deterministic
 
@@ -102,4 +102,4 @@ recorded in `docs/adr/`. `docs/MILESTONE.md` says what the current release conta
 This constitution wins any conflict with other project documents. Amendments: edit this file, bump
 **Version** and **Last Amended**, and say so in the pull request.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.1.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09

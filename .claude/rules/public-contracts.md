@@ -11,7 +11,7 @@ The extension is a client of TRUSS (`afri-bit/truss`). It depends only on TRUSS'
 
 - the flow file schema (`docs/pipeline-reference.md`, `truss validate`),
 - the `truss` command line and its `--json` output and exit codes (`docs/cli.md`),
-- the daemon HTTP API under `/api/v1` with its bearer token (`docs/daemon-api.md`).
+- the daemon HTTP API under `/api/v1` (`docs/daemon-api.md`), reached through the CLI only for now (ADR 0003).
 
 Rules:
 

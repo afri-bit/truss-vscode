@@ -13,7 +13,7 @@ Principles: [constitution](../openspec/constitution.md). Workflow: [AGENTS.md](.
 |---|---|---|
 | Principles | `openspec/constitution.md`, `docs/MILESTONE.md` | What is non-negotiable; what the release contains |
 | Specs | `openspec/` | OpenSpec changes (planned) and specs (implemented); `config.yaml` rules |
-| Coding rules | `.claude/rules/*.md` | Git, specs, tests, TypeScript, layering, VS Code, webview, security, TRUSS contracts, docs, agent team and memory; loaded by file path |
+| Coding rules | `.claude/rules/*.md` | Git, specs, tests, TypeScript, layering, VS Code, security, TRUSS contracts, docs, agent team and memory; loaded by file path |
 | Agents | `.claude/agents/*.md` | Focused roles with their own tools and model |
 | Skills and commands | `.claude/skills/`, `.claude/commands/opsx/` | Repeatable procedures (`/feature`, `/review`, `/verify`, `/opsx:*`) and domain knowledge |
 | Guardrails | `.claude/settings.json`, `.claude/hooks/`, `.github/CODEOWNERS` | Permissions and mechanical safety |
@@ -31,11 +31,10 @@ No subagent starts another agent: repository agents leave `Agent` out of their t
 | `system-architect` | opus | docs | Layers, boundaries, ADRs, diagrams |
 | `code-reviewer` | opus | read-only | Independent review: correctness, layering, tests, scope |
 | `spec-reviewer` | opus | read-only | Implementation versus OpenSpec change |
-| `security-engineer` | opus | read-only | Process spawning, daemon token, untrusted input, supply chain |
+| `security-engineer` | opus | read-only | Process spawning, untrusted input, supply chain |
 | `portability-reviewer` | sonnet | read-only | Linux, macOS, Windows, remote workspaces |
 | `vscode-extension` | sonnet | edit | Activation, commands, views, manifest |
 | `truss-integrator` | sonnet | edit | TRUSS CLI, daemon API and flow-file clients, contract tests |
-| `frontend-webview` | sonnet | edit | Webview panels (once a spec requires one) |
 | `ux-designer` | sonnet | docs | Commands, views, states, accessibility |
 | `requirements-engineer` | sonnet | docs | OpenSpec proposals, specs, tasks |
 | `tester` | sonnet | edit | Unit, contract and host tests |

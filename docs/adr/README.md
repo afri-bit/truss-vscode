@@ -13,7 +13,7 @@ Write an ADR when two or more of these are true:
 - Reversing it later needs a migration, a breaking change to the manifest, or a large rewrite.
 - Contributors (including agents) would otherwise keep re-litigating the question.
 
-Always for: a new runtime dependency, a webview toolchain, a TRUSS contract decision, a license or process rule, a change to the agent setup. Skip it for a localized bugfix, copy changes, or a feature with an OpenSpec change and no contested design.
+Always for: a new runtime dependency, a webview or other UI toolchain, a TRUSS contract decision, a license or process rule, a change to the agent setup. Skip it for a localized bugfix, copy changes, or a feature with an OpenSpec change and no contested design.
 
 ## Index
 
@@ -23,6 +23,7 @@ Always for: a new runtime dependency, a webview toolchain, a TRUSS contract deci
 | [0002](0002-branch-and-commit-rules.md) | Branch prefixes, no `claude/`, commit identity | Accepted |
 | [0003](0003-extension-uses-truss-public-contracts.md) | The extension uses only TRUSS's public contracts | Proposed |
 | [0004](0004-apache-license.md) | Apache License 2.0 | Accepted |
+| [0005](0005-native-ui-no-webview.md) | Native VS Code UI only; no webview for now | Proposed |
 
 ## How to add one
 

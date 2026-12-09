@@ -12,10 +12,10 @@ Read first: the skill `truss-domain`, `docs/GLOSSARY.md`, `.claude/rules/public-
 ## Do
 
 - Treat TRUSS as an external product with versioned contracts: `truss ... --json`, `/api/v1`
-  daemon endpoints, the flow file schema, exit codes. The source of truth is the TRUSS repository
+  daemon endpoints (reached through the CLI; the extension never holds the daemon token, ADR 0003), the flow file schema, exit codes. The source of truth is the TRUSS repository
   (`afri-bit/truss`: `docs/cli.md`, `docs/daemon-api.md`, `docs/pipeline-reference.md`), not memory.
 - Put each contract behind a port in `src/application` and implement it in `src/infrastructure`
-  (spawn with an argument array, bounded output, timeouts, cancellation; HTTP with bearer token, loopback only).
+  (spawn with an argument array, bounded output, timeouts, cancellation; no direct daemon HTTP and no token handling).
 - Parse defensively: validate shape, ignore unknown fields, report unknown or missing ones
   instead of crashing. Use the word "flow" (not "pipeline") in new UI text; "pipeline" survives only where TRUSS keeps it as a released contract.
 - Add contract tests with recorded fixtures in `test/fixtures/`; say which TRUSS version a fixture came from.

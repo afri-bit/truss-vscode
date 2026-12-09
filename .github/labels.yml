@@ -14,7 +14,7 @@
 - {name: needs-spec, color: "0052cc", description: Feature needs an OpenSpec change under openspec/changes/}
 - {name: agent-ready, color: "0e8a16", description: Issue body is a complete brief for an agent}
 - {name: "area:truss-contract", color: "c5def5", description: "Talking to TRUSS: CLI, daemon API, flow files"}
-- {name: "area:views", color: "c5def5", description: "Tree views, status bar, commands, webviews"}
+- {name: "area:views", color: "c5def5", description: "Sidebar, tree views, status bar, commands"}
 - {name: "area:runs", color: "c5def5", description: "Running, cancelling and inspecting runs"}
 - {name: "area:authoring", color: "c5def5", description: "Editing flow files: schema, validation, completion"}
 - {name: "area:docs", color: "c5def5", description: Documentation and onboarding}

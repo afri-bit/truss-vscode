@@ -48,7 +48,7 @@ body:
       label: Primary area
       options:
         - Talking to TRUSS (CLI, daemon API, flow files)
-        - Views (tree, status bar, commands, webview)
+        - Views (sidebar, tree, status bar, commands)
         - Runs (start, cancel, logs)
         - Authoring flow files
         - Docs and onboarding

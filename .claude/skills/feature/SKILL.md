@@ -32,7 +32,7 @@ dependency, credentials or spend, or a decision the constitution reserves to a h
 |---|---|---|
 | 0 | Chore | Formatting, typos, dependency maintenance, equivalent refactors, tooling, docs |
 | 1 | Feature | New capability or behavior change, including a bugfix (start from a failing regression test) |
-| 2 | Contract or execution safety | Spawning `truss`, the daemon client and token, the TRUSS contracts the extension relies on, webviews, secrets, the manifest's public surface (command ids, settings), release automation |
+| 2 | Contract or execution safety | Spawning `truss`, the TRUSS contracts the extension relies on, secrets, the manifest's public surface (command ids, settings), release automation |
 
 ## 1. Build
 

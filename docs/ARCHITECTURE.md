@@ -12,13 +12,13 @@ flowchart LR
   end
   vscode --> ext
   ext -- "spawn, --json" --> cli[truss CLI]
-  ext -- "HTTP /api/v1 + bearer token" --> daemon[TRUSS daemon]
   ext -- "read via vscode.workspace" --> files[(truss.yaml, .truss/flows/*.yaml)]
   cli --> files
+  cli -- "HTTP /api/v1 + token (TRUSS only)" --> daemon[TRUSS daemon]
   daemon --> files
 ```
 
-Only the extension host box and the `vscode` link exist today. The CLI, daemon and flow-file links are the intended boundary, not yet implemented.
+Only the extension host box, the `vscode` link and the empty TRUSS sidebar exist today. The CLI and flow-file links are the intended boundary, not yet implemented. The extension does not call the daemon or hold its token ([ADR 0003](adr/0003-extension-uses-truss-public-contracts.md)).
 
 ## Layers
 
@@ -36,7 +36,7 @@ flowchart TB
 | `core` | Domain models and pure logic (flow, run, status) | nothing outside `core` |
 | `application` | Use cases; **ports** such as a runner or a daemon client, defined as interfaces | `core` |
 | `infrastructure` | Adapters: spawn `truss` (argument array, bounded, cancellable), HTTP client for the daemon, file reading | the ports it implements (from `application`/`core`); Node; never `presentation` |
-| `presentation` | Commands, tree views, status bar, webviews: everything that uses the VS Code API | `application`, `core`, `vscode` |
+| `presentation` | Commands, sidebar and tree views, status bar: everything that uses the VS Code API | `application`, `core`, `vscode` |
 | `shared` | `Logger`, error helpers, constants | nothing from other layers, no `vscode` |
 | `extension.ts` | Creates the services and wires layers (the only place that sees all of them) | everything |
 

@@ -11,7 +11,7 @@ Terms used in specs, docs and code. TRUSS's own glossary (`afri-bit/truss`, `doc
 | **Step**, **Job** | A command of a flow; a named group of steps run in order. |
 | **Run** | One execution of a flow, with its log and result. |
 | **Trigger** | Why a run started: `manual`, `schedule`, `catch-up`, `file`, `run`, `local`. |
-| **Daemon** | TRUSS's background service that starts flows and keeps run history; reachable over a local HTTP API with a bearer token. |
+| **Daemon** | TRUSS's background service that starts flows and keeps run history; reachable over a local HTTP API with a bearer token that the extension does not use. |
 | **Contract** | A public, documented interface of TRUSS the extension may depend on: flow-file schema, CLI with `--json`, daemon API. |
 | **Port / adapter** | An interface the application layer needs / its implementation in infrastructure. |
 | **Host** | The VS Code extension host process the extension runs in (possibly remote). |

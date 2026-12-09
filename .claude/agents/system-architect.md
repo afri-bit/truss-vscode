@@ -15,7 +15,7 @@ Read first: `docs/ARCHITECTURE.md`, `docs/adr/README.md`, `.claude/rules/layerin
 
 - Keep dependencies pointing inward (presentation -> application -> core); infrastructure
   implements ports. The extension talks to TRUSS only through its public contracts (the `truss`
-  command line and the daemon HTTP API), never through Go internals (ADR 0003).
+  command line), never through Go internals (ADR 0003).
 - Give each decision at least two honest options, the consequences for safety, security and
   performance, and what would make you revisit it. Use `/adr` for the file and number.
 - Draw with Mermaid. Verify every claim in a diagram against the code.

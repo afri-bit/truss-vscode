@@ -5,7 +5,7 @@ Everything an AI agent needs to work on this repository like a disciplined engin
 ```
 .claude/
   settings.json   shared permissions and hooks (personal overrides: settings.local.json, git-ignored)
-  agents/         20 specialist agents with model tiers (opus / sonnet / haiku)
+  agents/         19 specialist agents with model tiers (opus / sonnet / haiku)
   skills/         process skills (/feature, /review, /verify ...), domain skills, and the generated openspec-* skills
   commands/opsx/  /opsx:propose, apply, archive, explore (OpenSpec)
   rules/          always-on and path-scoped conventions

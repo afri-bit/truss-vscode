@@ -15,10 +15,10 @@ Read first: `.claude/rules/security.md`, the skill `security-engineering`, the d
 
 - **Process execution:** a shell string instead of an argument array, user or file-derived text in a
   command, a missing timeout or cancellation, a child that outlives dispose.
-- **Daemon access:** the bearer token written to logs, settings, webview or telemetry; non-loopback
-  addresses; a `Host` assumption; responses trusted without validation or size bounds.
-- **Untrusted input:** flow files, run logs and step output are hostile until validated. Escape
-  everything rendered in a webview; strict CSP with a nonce; validate every webview message.
+- **Daemon access:** any code that reads, stores or forwards the daemon bearer token, or calls the
+  daemon directly (ADR 0003 allows the CLI only); CLI responses trusted without validation or size bounds.
+- **Untrusted input:** flow files, run logs and step output are hostile until validated. Render them
+  as plain text. A webview is not allowed without an ADR (ADR 0005).
 - **Secrets:** TRUSS secret values must never be echoed, stored or logged by the extension.
 - **Supply chain:** new dependencies (purpose, licence, install scripts, size), `npm audit`, workflow
   permissions, pinned actions.

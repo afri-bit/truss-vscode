@@ -14,8 +14,7 @@ acknowledge a report within a week.
 
 ## Scope
 
-This extension spawns the `truss` command line and may talk to the TRUSS daemon on the local
-machine. In scope: command or argument injection, leaking the daemon token or TRUSS secret values,
+This extension spawns the `truss` command line and runs on the local machine. In scope: command or argument injection, leaking the daemon token or TRUSS secret values,
 unsafe rendering of flow files or step output, running code from an untrusted workspace, and
 supply-chain problems in this repository. Problems in TRUSS itself belong in
 <https://github.com/afri-bit/truss>.

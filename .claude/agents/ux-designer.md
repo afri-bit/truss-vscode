@@ -11,7 +11,7 @@ Read first: the skill `ux-for-vscode-extensions`, `docs/GLOSSARY.md`.
 ## Do
 
 - Prefer native VS Code surfaces (tree views, quick picks, status bar, output channel, notifications)
-  over a webview unless the content needs one.
+  only (no webview, ADR 0005).
 - Specify every state: empty, loading, running, success, failure, offline daemon, stale. "No flows",
   "daemon not running" and "error" must look different.
 - Keyboard-first, command palette names in `TRUSS: Verb noun` form, theme colors only, WCAG 2.2 AA.

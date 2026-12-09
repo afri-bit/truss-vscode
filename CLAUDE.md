@@ -31,8 +31,8 @@ Press F5 in VS Code ("Run Extension") to launch a development host. Single unit 
 ```text
 src/core/            domain models and pure logic            (no vscode)
 src/application/     use cases and ports                     (no vscode, no infrastructure)
-src/infrastructure/  adapters: truss CLI runner, daemon HTTP client, file system
-src/presentation/    VS Code UI: commands, views, webviews   (the only layer using vscode)
+src/infrastructure/  adapters: truss CLI runner, file system
+src/presentation/    VS Code UI: commands, views           (the only layer using vscode)
 src/shared/          logging, errors, constants
 src/extension.ts     activation and wiring
 test/unit/           Mocha tests mirroring src/ (+ manifest checks)
@@ -62,7 +62,7 @@ scripts/ .github/    verify gate, memory tool, CI, release checks, templates
 |---|---|---|
 | **0** | Chore: formatting, typos, dependency upkeep, equivalent refactors, tooling, docs | Branch, change, `/verify`, `/review`, PR. No spec. |
 | **1** | Feature: new capability or behavior change (a bugfix starts from a failing test) | `/opsx:propose`, `/opsx:apply`: spec, tests and code in one PR. |
-| **2** | Contract or safety: spawning `truss`, the daemon client and token, TRUSS contracts the extension relies on, webviews, secrets, public manifest surface (command ids, settings), release automation | Tier 1 plus a compatibility note, an ADR for each contract or boundary decision, `security-engineer` and `portability-reviewer` in `/review`. |
+| **2** | Contract or safety: spawning `truss`, TRUSS contracts the extension relies on, secrets, public manifest surface (command ids, settings), release automation | Tier 1 plus a compatibility note, an ADR for each contract or boundary decision, `security-engineer` and `portability-reviewer` in `/review`. |
 
 Propose the tier with a one-line reason; record it in the work state and the PR. When unsure take the
 higher tier; a tier can be raised, never silently lowered. `docs/MILESTONE.md` decides whether a feature

@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Create a numbered Architecture Decision Record in docs/adr. Use for a change to a boundary or layer, a TRUSS contract the extension depends on, a new dependency, the webview toolchain, a license or process rule, or a change to the agent setup.
+description: Create a numbered Architecture Decision Record in docs/adr. Use for a change to a boundary or layer, a TRUSS contract the extension depends on, a new dependency, a UI toolchain such as a webview, a license or process rule, or a change to the agent setup.
 argument-hint: "Decision input: a short write-up, an issue number or URL"
 user-invocable: true
 ---
