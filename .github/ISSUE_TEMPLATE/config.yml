@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ideas, Q&A, and RFCs
+    url: https://github.com/afri-bit/truss-vscode/discussions
+    about: Talk first when the problem is still fuzzy. Enable Discussions in the repository settings if this link 404s.
+  - name: TRUSS itself (CLI, daemon, flow files)
+    url: https://github.com/afri-bit/truss/issues
+    about: Problems in TRUSS rather than in this extension belong in the TRUSS repository.

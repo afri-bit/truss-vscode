@@ -1,0 +1,28 @@
+name: Architecture decision (ADR)
+description: A durable design choice that needs a record
+title: "[ADR] "
+labels: ["adr", "needs-triage"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: The forces at play and why a decision is needed now.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: At least two, with honest pros and cons.
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequences
+      description: Safety, security, performance, portability, maintenance.

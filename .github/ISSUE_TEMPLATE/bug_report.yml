@@ -1,0 +1,74 @@
+name: Bug report
+description: Something is broken. This issue is the brief for humans and agents
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write this so someone (or an agent via `/from-issue`) can reproduce and fix it without extra context.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences describing the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps from a clean state.
+      placeholder: |
+        1. Open a folder with a truss.yaml
+        2. Run the command ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Done when
+      description: How we know the fix worked. Used as the acceptance criteria.
+      placeholder: |
+        - [ ] The steps above show the expected behavior
+        - [ ] A test covers the regression
+    validations:
+      required: true
+  - type: input
+    id: vscode
+    attributes:
+      label: VS Code version
+      description: Help > About
+  - type: input
+    id: extension
+    attributes:
+      label: Extension version
+  - type: input
+    id: truss
+    attributes:
+      label: TRUSS version
+      description: Output of `truss version`
+  - type: textarea
+    id: os
+    attributes:
+      label: OS and workspace type
+      placeholder: e.g. Windows 11, local; Ubuntu 24.04, WSL; macOS 15, SSH remote
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The "TRUSS" output channel, errors from Developer Tools. Redact secrets and tokens.
+      render: markdown
