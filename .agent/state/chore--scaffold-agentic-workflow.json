@@ -14,12 +14,15 @@
   "blockers": [],
   "open_questions": [
     "Which features belong in v0.1.0 (docs/MILESTONE.md)?",
-    "Accept ADR 0003 (TRUSS public contracts)?"
+    "Minimum supported TRUSS version?",
+    "Windows support for the agent hooks?",
+    "Release workflow hardening (tokens, tag on main, pinned actions)?"
   ],
   "next_actions": [
-    "Run /review with independent subagents"
+    "Run /review with independent subagents",
+    "Open the PR once the maintainer has seen the needs-a-human list"
   ],
   "pr": null,
   "created": "2026-12-09T09:46:23Z",
-  "updated": "2026-12-09T13:47:01Z"
+  "updated": "2026-12-09T13:47:26Z"
 }
