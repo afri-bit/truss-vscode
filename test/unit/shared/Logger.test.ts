@@ -42,8 +42,10 @@ suite('Logger', () => {
     // spec: extension-host/Diagnostic log lines
     test('keeps one entry on one line even when the message has line breaks', () => {
         const { lines, logger } = capture();
-        logger.error('truss failed', new Error('a\nb\r\nc'));
-        assert.deepStrictEqual(lines, ['2026-12-09T10:00:00.000Z ERROR truss failed: a\\nb\\nc']);
+        logger.error('truss failed', new Error('a\nb\r\nc\rd'));
+        assert.deepStrictEqual(lines, [
+            '2026-12-09T10:00:00.000Z ERROR truss failed: a\\nb\\nc\\nd',
+        ]);
     });
 
     test('drops warnings when the minimum level is error', () => {

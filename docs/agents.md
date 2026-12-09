@@ -34,7 +34,7 @@ No subagent starts another agent: repository agents leave `Agent` out of their t
 | `security-engineer` | opus | read-only | Process spawning, untrusted input, supply chain |
 | `portability-reviewer` | sonnet | read-only | Linux, macOS, Windows, remote workspaces |
 | `vscode-extension` | sonnet | edit | Activation, commands, views, manifest |
-| `truss-integrator` | sonnet | edit | TRUSS CLI, daemon API and flow-file clients, contract tests |
+| `truss-integrator` | sonnet | edit | TRUSS CLI runner, flow-file readers, contract tests |
 | `ux-designer` | sonnet | docs | Commands, views, states, accessibility |
 | `requirements-engineer` | sonnet | docs | OpenSpec proposals, specs, tasks |
 | `tester` | sonnet | edit | Unit, contract and host tests |

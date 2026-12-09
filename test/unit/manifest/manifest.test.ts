@@ -95,6 +95,17 @@ suite('package.json manifest', () => {
         );
     });
 
+    // spec: extension-host/Activation in TRUSS workspaces
+    // VS Code activates an extension when one of its contributed views is opened (implicit
+    // `onView` activation), so the sidebar needs no activation event of its own.
+    test('contributes the sidebar view that activates the extension when opened', () => {
+        const ids = Object.values(manifest.contributes.views ?? {})
+            .flat()
+            .map((v) => v.id);
+        assert.ok(ids.includes(VIEWS.explorer));
+        assert.ok(!manifest.activationEvents.some((e) => e.startsWith('onView:')));
+    });
+
     // spec: extension-host/TRUSS sidebar
     test('every view has welcome text for its empty state', () => {
         const welcome = manifest.contributes.viewsWelcome ?? [];
