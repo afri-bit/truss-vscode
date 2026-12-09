@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import * as fs from 'fs';
 import * as path from 'path';
-import { COMMANDS, EXTENSION_ID } from '../../../src/shared/constants';
+import { COMMANDS, EXTENSION_ID, VIEWS, VIEW_CONTAINER_ID } from '../../../src/shared/constants';
 
 interface Manifest {
     name: string;
@@ -10,13 +10,17 @@ interface Manifest {
     main: string;
     activationEvents: string[];
     capabilities?: { untrustedWorkspaces?: { supported: boolean | 'limited' } };
-    contributes: { commands: { command: string; title: string; category?: string }[] };
+    contributes: {
+        commands: { command: string; title: string; category?: string }[];
+        viewsContainers?: { activitybar?: { id: string; title: string; icon: string }[] };
+        views?: Record<string, { id: string; name: string }[]>;
+        viewsWelcome?: { view: string; contents: string }[];
+    };
 }
 
 // Compiled tests run from out/test/unit/manifest, the manifest sits at the repository root.
-const manifest = JSON.parse(
-    fs.readFileSync(path.resolve(__dirname, '../../../../package.json'), 'utf8'),
-) as Manifest;
+const root = path.resolve(__dirname, '../../../..');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as Manifest;
 
 suite('package.json manifest', () => {
     // spec: extension-host/Activation in TRUSS workspaces
@@ -58,5 +62,34 @@ suite('package.json manifest', () => {
 
     test('the entry point is the bundled extension', () => {
         assert.strictEqual(manifest.main, './dist/extension.js');
+    });
+
+    // spec: extension-host/TRUSS sidebar
+    test('contributes an activity bar container with an icon that exists', () => {
+        const containers = manifest.contributes.viewsContainers?.activitybar ?? [];
+        assert.deepStrictEqual(
+            containers.map((c) => c.id),
+            [VIEW_CONTAINER_ID],
+        );
+        assert.strictEqual(containers[0].title, 'TRUSS');
+        assert.ok(fs.existsSync(path.join(root, containers[0].icon)), containers[0].icon);
+    });
+
+    // spec: extension-host/TRUSS sidebar
+    test('declares exactly the views the code registers, inside the container', () => {
+        const views = manifest.contributes.views ?? {};
+        assert.deepStrictEqual(Object.keys(views), [VIEW_CONTAINER_ID]);
+        assert.deepStrictEqual(
+            views[VIEW_CONTAINER_ID].map((v) => v.id).sort(),
+            Object.values(VIEWS).sort(),
+        );
+    });
+
+    // spec: extension-host/TRUSS sidebar
+    test('every view has welcome text for its empty state', () => {
+        const welcomed = (manifest.contributes.viewsWelcome ?? []).map((w) => w.view);
+        for (const id of Object.values(VIEWS)) {
+            assert.ok(welcomed.includes(id), id);
+        }
     });
 });

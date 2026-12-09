@@ -4,7 +4,8 @@ VS Code support for [TRUSS](https://github.com/afri-bit/truss), the portable pip
 platform: a CLI, a local daemon with scheduling, and TRUSS Desktop.
 
 > **Status: scaffolding (0.0.x).** The extension activates in a workspace that contains a
-> `truss.yaml` and offers one command, **TRUSS: Show Output**. What comes next is decided in
+> `truss.yaml`, adds an empty **TRUSS** sidebar to the activity bar and offers one command,
+> **TRUSS: Show Output**. What the sidebar shows is still to be decided; see
 > [docs/MILESTONE.md](docs/MILESTONE.md). Nothing else is promised yet.
 
 ## Requirements

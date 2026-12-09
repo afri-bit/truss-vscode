@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { registerCommands } from './presentation/commands/registerCommands';
+import { registerViews } from './presentation/views/registerViews';
 import { OUTPUT_CHANNEL_NAME } from './shared/constants';
 import { Logger } from './shared/logging/Logger';
 
@@ -13,6 +14,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
     const logger = new Logger(outputChannel);
     registerCommands(context, outputChannel);
+    registerViews(context);
 
     logger.info('TRUSS extension activated');
 }

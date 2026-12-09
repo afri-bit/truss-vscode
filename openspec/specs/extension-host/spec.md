@@ -52,3 +52,18 @@ The extension SHALL declare that it does not support untrusted workspaces, so th
 #### Scenario: Restricted Mode
 - **WHEN** the workspace is opened in Restricted Mode
 - **THEN** the extension is disabled by VS Code until the user trusts the workspace
+
+### Requirement: TRUSS sidebar
+The extension SHALL contribute a TRUSS container in the activity bar holding one tree view, built from native VS Code UI (no webview). While the view has no items it SHALL show explanatory text instead of a blank panel. What the tree lists is specified by later changes.
+
+#### Scenario: Sidebar is available
+- **WHEN** the extension is installed and enabled
+- **THEN** a TRUSS icon appears in the activity bar and opens a view named "Overview"
+
+#### Scenario: Nothing to show yet
+- **WHEN** the view has no items
+- **THEN** it shows the text "The TRUSS view is being built. Flows and runs will appear here."
+
+#### Scenario: Manifest and code agree on views
+- **WHEN** the extension is built
+- **THEN** every view declared in `package.json` is registered by the code, and every registered view is declared

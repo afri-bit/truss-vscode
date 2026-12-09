@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
-import { COMMANDS, EXTENSION_ID } from '../../src/shared/constants';
+import { COMMANDS, EXTENSION_ID, VIEW_CONTAINER_ID } from '../../src/shared/constants';
 
 suite('Extension host', () => {
     suiteSetup(async () => {
@@ -18,5 +18,10 @@ suite('Extension host', () => {
     // spec: extension-host/Show Output command
     test('Show Output runs without error', async () => {
         await vscode.commands.executeCommand(COMMANDS.showOutput);
+    });
+
+    // spec: extension-host/TRUSS sidebar
+    test('the TRUSS sidebar can be opened', async () => {
+        await vscode.commands.executeCommand(`workbench.view.extension.${VIEW_CONTAINER_ID}`);
     });
 });

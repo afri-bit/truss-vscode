@@ -44,6 +44,29 @@
         "title": "Show Output",
         "category": "TRUSS"
       }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "truss",
+          "title": "TRUSS",
+          "icon": "resources/truss.svg"
+        }
+      ]
+    },
+    "views": {
+      "truss": [
+        {
+          "id": "truss.explorer",
+          "name": "Overview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "truss.explorer",
+        "contents": "The TRUSS view is being built. Flows and runs will appear here."
+      }
     ]
   },
   "scripts": {
