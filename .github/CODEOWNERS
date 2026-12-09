@@ -1,0 +1,14 @@
+# Guardrail paths: agents must not change these without a human reading the diff.
+# Pair this file with a branch ruleset on main that requires code owner review.
+*                                 @afri-bit
+/.claude/                         @afri-bit
+/.github/                         @afri-bit
+/scripts/                         @afri-bit
+/.agent/                          @afri-bit
+/openspec/constitution.md         @afri-bit
+/openspec/config.yaml             @afri-bit
+/package.json                     @afri-bit
+/package-lock.json                @afri-bit
+/AGENTS.md                        @afri-bit
+/CLAUDE.md                        @afri-bit
+/LICENSE                          @afri-bit

@@ -1,0 +1,53 @@
+schema: spec-driven
+
+# Constraints an agent cannot infer by reading the code. Discoverable facts (commands, file map,
+# layers) live in CLAUDE.md and docs/ARCHITECTURE.md, not here.
+context: |
+  TRUSS for VS Code is the editor companion of TRUSS, a portable pipeline execution platform
+  (CLI, local daemon, desktop app; repository afri-bit/truss). The extension is a CLIENT of
+  TRUSS: it depends only on TRUSS's public contracts (flow files, the truss command line and its
+  --json output; the daemon only through that CLI, ADR 0003), never on Go internals.
+
+  Binding constraints for every change:
+  - The constitution (openspec/constitution.md) overrides these artifacts.
+  - Layering: src/core and src/application MUST NOT import `vscode`; wiring only in src/extension.ts.
+  - Honest results: "unknown", "empty", "daemon not running" and "error" are different states
+    and must look different. Never show a status the extension did not read.
+  - Safe actions: starting, stopping or cancelling a run is always an explicit user action.
+  - Untrusted input: flow files, run logs and step output are hostile until validated.
+  - Secrets: TRUSS secret values are never logged, stored or displayed; the extension never reads the daemon token.
+  - Use the word "flow"; "pipeline" only where TRUSS keeps it as a released contract.
+  - Planned (not yet implemented) work lives in openspec/changes/; only implemented behavior
+    belongs in openspec/specs/.
+
+rules:
+  proposal:
+    - 'State who is blocked and the problem first (the user, doing what).'
+    - 'Always list what is out of scope, and link the GitHub issue (Fixes #n).'
+    - 'Say which TRUSS version or contract the change depends on, and whether TRUSS itself must change first.'
+    - 'Name the risk if this is wrong (wrong status shown, run started unintentionally, secret exposed).'
+    - 'Keep proposals under about 400 words; link instead of repeating.'
+  specs:
+    - 'Use SHALL or MUST for normative statements; one behavior per requirement.'
+    - 'Every requirement needs at least one WHEN/THEN scenario concrete enough to become a test.'
+    - 'State error behavior explicitly (what the user sees; nothing silent).'
+    - 'Use TRUSS vocabulary from docs/GLOSSARY.md consistently.'
+  design:
+    - 'Only write design.md for cross-layer, TRUSS-contract or security-relevant changes; otherwise skip it.'
+    - 'Record rejected alternatives and the safety, security and portability impact. Durable decisions also become an ADR in docs/adr/.'
+  tasks:
+    - 'Group by layer (core, application, infrastructure, presentation, manifest).'
+    - 'Each task is small enough for one worker agent and ends with its test.'
+    - 'The last group is always verification: bash scripts/verify.sh, docs and CHANGELOG.md.'
+    - 'Tag each task group with the agent that should do it, for example (agent tester).'
+
+operations:
+  apply:
+    guidance:
+      - 'Work task by task; tick the checkbox only after the test for it passes.'
+      - 'Run bash scripts/verify.sh before reporting a change as complete.'
+      - 'Behavior changes need tests; see constitution principle III.'
+  archive:
+    guidance:
+      - 'Archive only after the PR is merged or the maintainer explicitly asks.'
+      - 'Update docs/user and docs/engineering pages and CHANGELOG.md that the change touched.'

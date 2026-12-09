@@ -1,0 +1,108 @@
+{
+  "name": "truss-vscode",
+  "displayName": "TRUSS",
+  "description": "VS Code support for TRUSS, the portable pipeline execution platform.",
+  "version": "0.0.1",
+  "publisher": "afri-bit",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/afri-bit/truss-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afri-bit/truss-vscode/issues"
+  },
+  "homepage": "https://github.com/afri-bit/truss-vscode",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "truss",
+    "pipeline",
+    "flow",
+    "automation",
+    "scheduler",
+    "ci"
+  ],
+  "activationEvents": [
+    "workspaceContains:truss.yaml"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "TRUSS runs commands on your machine from files in the workspace, so it needs a trusted workspace."
+    }
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "truss.showOutput",
+        "title": "Show Output",
+        "category": "TRUSS"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "truss",
+          "title": "TRUSS",
+          "icon": "resources/truss.svg"
+        }
+      ]
+    },
+    "views": {
+      "truss": [
+        {
+          "id": "truss.explorer",
+          "name": "Overview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "truss.explorer",
+        "contents": "The TRUSS view is being built. Flows and runs will appear here."
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "vsix": "vsce package",
+    "compile-tests": "tsc -p ./tsconfig.test.json --outDir out",
+    "watch-tests": "tsc -p ./tsconfig.test.json -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src test",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "vscode-test",
+    "test:unit": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\" && npm run compile-tests && mocha --exit --ui tdd \"out/test/unit/**/*.test.js\"",
+    "test:integration": "npm run compile && npm run compile-tests && cross-env VSCODE_TEST_FILES=out/test/integration/**/*.test.js vscode-test",
+    "spec:validate": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
+    "check:layering": "bash .claude/hooks/check-layering.sh --all",
+    "check:tooling": "python3 scripts/memory.py validate && python3 -m unittest discover -s scripts/tests && bash .claude/hooks/guard-git_test.sh && bash .github/scripts/branch-name-check_test.sh && bash .github/scripts/commit-identity-check_test.sh && bash .claude/hooks/check-layering_test.sh && bash .github/scripts/release-check_test.sh && bash scripts/verify_test.sh"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.39.2",
+    "mocha": "^11.3.0",
+    "prettier": "^3.8.1",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  }
+}

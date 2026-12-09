@@ -1,0 +1,58 @@
+name: Feature request
+description: New capability or improvement. This issue is the brief for humans and agents
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the **source of truth**. Write it so an agent (or a human) can specify and implement it without a side chat.
+        Fuzzy ideas belong in [Discussions](https://github.com/afri-bit/truss-vscode/discussions) first. Workflow: `docs/workflow/README.md`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What is awkward, missing or slow today? Who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you imagine it working (commands, views, settings). Keep it about what and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable outcomes. The work is done when every item is true.
+      placeholder: |
+        - [ ] User can ...
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this issue must not include.
+  - type: textarea
+    id: truss
+    attributes:
+      label: Does it need something from TRUSS?
+      description: A CLI option, an API endpoint or a flow-file key that does not exist yet. If so, it needs an issue in afri-bit/truss too.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Talking to TRUSS (CLI, daemon API, flow files)
+        - Views (sidebar, tree, status bar, commands)
+        - Runs (start, cancel, logs)
+        - Authoring flow files
+        - Docs and onboarding
+        - Repo workflow
+        - Other
+    validations:
+      required: true

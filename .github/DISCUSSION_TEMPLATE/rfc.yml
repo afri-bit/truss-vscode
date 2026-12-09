@@ -1,0 +1,16 @@
+title: "[RFC] "
+labels: ["adr"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: The change you propose, in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and alternatives
+    validations:
+      required: true
